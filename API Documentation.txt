@@ -1,0 +1,170 @@
+# TÀI LIỆU API CHO FRONTEND (PHOTO MARKETPLACE)
+
+Tài liệu này tổng hợp toàn bộ các Endpoint REST API và WebSocket Events cần thiết để phát triển giao diện (GUI) dựa trên cấu trúc Response Chuẩn của hệ thống.
+
+---
+
+## 🛑 CẤU TRÚC GLOBAL RESPONSE
+Mọi API trả về 200/201 đều được block bởi wrapper thống nhất:
+```json
+{
+  "data": { ... },       // Payload dữ liệu trả về 
+  "meta": {              // (Tùy chọn) Chỉ xuất hiện ở các API có phân trang
+    "total": 100, 
+    "page": 1, 
+    "totalPages": 5 
+  }, 
+  "errors": null         // Hoặc mảng lỗi nếu có, ví dụ: [{"code": "INVALID", "message": "Lỗi..."}]
+}
+```
+
+---
+
+## 1. 🔐 MODULE AUTHENTICATION
+
+### 1.1. Đăng Ký Tài Khoản
+- **Method & Endpoint**: `POST /api/v1/auth/register`
+- **Mô tả**: Tạo một tài khoản người dùng (Creator/Buyer) mới.
+- **Headers**: `None`
+- **Request Body (application/json)**:
+  - `email` (String, required): Địa chỉ email.
+  - `password` (String, required): Mật khẩu.
+  - `display_name` (String, optional): Tên hiển thị.
+- **Response (Success 201)**:
+  ```json
+  "data": {
+    "user": { "id": "...", "email": "...", "role": "BUYER" },
+    "token": "eyJhbGciOiJIUzI1NiIs..."
+  }
+  ```
+- **Error Cases**:
+  - `409` (EMAIL_EXISTS) - Email đã tồn tại trong database.
+  - `400` (VALIDATION_FAILED) - Thiếu tham số email/password.
+
+### 1.2. Đăng Nhập
+- **Method & Endpoint**: `POST /api/v1/auth/login`
+- **Mô tả**: Sinh JWT Token để thực hiện các phiên giao dịch mua bán và upload.
+- **Headers**: `None`
+- **Request Body (application/json)**:
+  - `email` (String, required)
+  - `password` (String, required)
+- **Response (Success 200)**: Giống API Register.
+- **Error Cases**:
+  - `401` (INVALID_CREDENTIALS) - Sai tài khoản / mật khẩu.
+
+---
+
+## 2. 🖼️ MODULE MEDIA
+
+### 2.1. Lấy danh sách Ảnh/Video (Khám phá)
+- **Method & Endpoint**: `GET /api/v1/media`
+- **Mô tả**: Lấy toàn bộ Market với tính năng Search, Filtering và Pagination.
+- **Headers**: `None`
+- **Query Params**:
+  - `page` (Integer, default: 1): Trang hiện tại.
+  - `limit` (Integer, default: 20): Số lượng/trang.
+  - `q` (String): Tìm thông qua tính năng Search text (Title, Description).
+  - `category_name` (String): Lọc ảnh theo nhãn dán AI tự gán (VD: nature, urban...)
+  - `is_public` (Boolean): Lọc ảnh đang trạng thái public.
+  - `sort` (String): Cột sắp xếp (VD: price, createdAt).
+  - `order` (String): desc hoặc asc.
+- **Response (Success 200)**:
+  ```json
+  "data": [
+    { "id": "...", "title": "Hoàng hôn", "price": 0, "owner": { "id": "...", "display_name": "A" } }
+  ],
+  "meta": { "total": 100, "page": 1, "totalPages": 5 }
+  ```
+- **Error Cases**: 500 nếu lỗi nội bộ DB.
+
+### 2.2. Lấy Chi Tiết Ảnh (Lấy Presigned URL xem hình)
+- **Method & Endpoint**: `GET /api/v1/media/:id`
+- **Mô tả**: Trả đứt file Ảnh thật. Tuy nhiên Backend sẽ quyết định chặn lại thông qua WATERMARK.
+- **Headers**: `Authorization: Bearer <Tùy chọn>` (Nếu truyền Token, Backend sẽ ưu tiên kiểm tra quyền Access)
+- **Response (Success 200)**:
+  ```json
+  "data": {
+    "media": { "id": "...", "title": "..." },
+    "url": "https://minio.../...", // Presigned Link AWS/MinIO (hiệu lực 1 tiếng)
+    "quality": "original" // Hoặc "watermark" 
+  }
+  ```
+- **Logic Đặc Biệt (Access Control)**:
+  - **Khi nào trả về `original` HQ?**: Người dùng đăng nhập CÓ Token `id` khớp với `owner_id`, **HOẶC** bảng `<Purchase>` kiểm tra ra người dùng đã Mua (`status=COMPLETED`), **HOẶC** ảnh được gán cờ `is_public=true`.
+  - **Còn Lại**: Hạ xuống URL Watermark.
+
+### 2.3. Upload Ảnh lên Market
+- **Method & Endpoint**: `POST /api/v1/media`
+- **Mô tả**: Đẩy file vật lý lên Server tạo sản phẩm mới.
+- **Headers**: `Authorization: Bearer <Bắt buộc>`
+- **Request Body (multipart/form-data)**:
+  - `file` (File, required): File hình ảnh. Giới hạn 50MB. (File được nắn Sharp vẽ text mờ WATERMARK rải rác ngay trên server trước khi đẩy vào S3 / Minio).
+  - `title` (String, required)
+  - `description` (String, optional)
+  - `price` (Number, cents): Giá bằng Cents (VD: 5 USD => truyền 500)
+  - `is_public` (Boolean): false mặc định ẩn.
+- **Response (Success 201)**:
+  ```json
+  "data": { "id": "uuid", "url_original": "...", "url_watermark": "..." }
+  ```
+- **Error Cases**:
+  - `401` Không thấy Token hoặc hết hạn.
+  - `400` FILE FORMAT chỉ chấp nhận hình ảnh.
+
+---
+
+## 3. 💳 MODULE PAYMENT
+
+### 3.1. Tạo Giao Dịch Mua (Intent)
+- **Method & Endpoint**: `POST /api/v1/payment/init`
+- **Mô tả**: User ấn nút MUA để khóa ID thanh toán. 
+- **Headers**: `Authorization: Bearer <Bắt buộc>`
+- **Request Body (application/json)**:
+  - `mediaId` (String, uuid, required)
+- **Response (Success 200)**:
+  ```json
+  "data": { "id": "Tạo mã đơn purchase_id", "status": "PENDING" }
+  ```
+- **Error Cases**:
+  - `404` Ảnh không tồn tại.
+  - `400` Ngăn chặn tự mua ảnh của chính mình hoặc ngăn cản Mua lại một Item đã thanh toán xong.
+
+### 3.2. Thanh Toán Phản Hồi (Server-to-Server Webhook)
+- **Method & Endpoint**: `POST /api/v1/payment/webhook`
+- **Mô tả**: Dành riêng cho đối tác Thanh Toán Push Callback lên để kết thúc giao dịch.
+
+---
+
+## 4. 🔗 WEBSOCKET EVENTS DÀNH CHO FRONTEND
+
+Client sử dụng gói `socket.io-client` để kết nối vào Websocket bằng Root Endpoint.
+
+### 4.1. Cơ chế Đăng ký nhận bản tin cá nhân
+Sau khi frontend thiết lập `const socket = io('https://api...');` và có kết nối, cần bắn Emit đăng ký `join` kênh theo user ID:
+- **Emit Action**: `socket.emit('join', myUserId)`
+- **Ý nghĩa**: Báo cho Server biết tôi có id `myUserId` để server phân phát luồng dữ liệu bảo mật (Không ai nghe lén việc mình mua hàng hay process AI bị gửi nhầm sang người khác).
+
+### 4.2. Lắng Nghe Webhook (Listen On Events)
+Frontend chuẩn bị các trigger hàm rỗng chờ bắt sóng:
+
+#### A. Event: `payment_success`
+- **Payload structure**:
+  ```json
+  {
+    "purchaseId": "uuid-cua-don-hang",
+    "mediaId": "uuid-cua-media",
+    "message": "Payment completed successfully. You now have full access."
+  }
+  ```
+- **Ý nghĩa**: Bật thông báo Toast thành công phía góc màn hình, kích hoạt F5 / Gọi lại api `GET /media/:id` cho người dùng được nạp Link ẢNH `original` chất lượng cao không bị chặn Watermark.
+
+#### B. Event: `ai_processing_complete`
+- **Payload structure**:
+  ```json
+  {
+    "mediaId": "uuid-cua-media-upload",
+    "category": "nature",
+    "message": "Your upload has been automatically categorized as nature"
+  }
+  ```
+- **Ý nghĩa**: Giúp user biết ảnh vừa Upload xong lên S3 (vốn chưa có Category do AI cần 5s suy luận), vừa được AI cập nhật thành danh mục gì. Developer cho reload data trên giao diện Table Danh Sách Của Tôi.

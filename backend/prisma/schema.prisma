@@ -1,0 +1,103 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+// --------------------------------------------------
+// Enums
+// --------------------------------------------------
+enum Role {
+  BUYER
+  CREATOR
+  ADMIN
+}
+
+enum PurchaseStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+// --------------------------------------------------
+// Models
+// --------------------------------------------------
+
+model User {
+  id            String     @id @default(uuid()) @db.Uuid
+  email         String     @unique @db.VarChar(320)
+  password      String     @db.Text
+  role          Role       @default(BUYER)
+  display_name  String?    @db.VarChar(128)
+  
+  // Relations
+  media         Media[]    @relation("UserMedia")
+  purchases     Purchase[] @relation("UserPurchases")
+
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(100)
+  slug        String   @unique @db.VarChar(120)
+  
+  // Relations
+  media       Media[]
+
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("categories")
+}
+
+model Media {
+  id              String   @id @default(uuid()) @db.Uuid
+  title           String   @db.VarChar(255)
+  description     String?  @db.Text
+  
+  url_original    String   @db.Text   // Object key for MinIO
+  url_watermark   String   @db.Text   // Object key for MinIO
+  price           Int      @default(0) // Stored as cents to avoid float precision issues
+  is_public       Boolean  @default(false)
+  
+  // Relations
+  owner_id        String   @db.Uuid
+  owner           User     @relation("UserMedia", fields: [owner_id], references: [id], onDelete: Cascade)
+  
+  category_id     Int?
+  category        Category? @relation(fields: [category_id], references: [id], onDelete: SetNull)
+  
+  purchases       Purchase[] @relation("MediaPurchases")
+
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@map("media")
+}
+
+model Purchase {
+  id          String         @id @default(uuid()) @db.Uuid
+  
+  // Relations
+  user_id     String         @db.Uuid
+  user        User           @relation("UserPurchases", fields: [user_id], references: [id], onDelete: Cascade)
+  
+  media_id    String         @db.Uuid
+  media       Media          @relation("MediaPurchases", fields: [media_id], references: [id], onDelete: Cascade)
+  
+  status      PurchaseStatus @default(PENDING)
+  amount      Int            // Purchase price logic matching Media price in cents
+
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  @@map("purchases")
+}

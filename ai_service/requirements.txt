@@ -1,0 +1,39 @@
+# ----------------------------------------------------
+# FastAPI & ASGI
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+pydantic==2.11.1
+pydantic-settings==2.8.1
+
+# ----------------------------------------------------
+# Database (SQLAlchemy Async + asyncpg)
+SQLAlchemy==2.0.40
+asyncpg==0.30.0
+
+# ----------------------------------------------------
+# Redis (Async Worker)
+redis[hiredis]==5.2.1
+
+# ----------------------------------------------------
+# Object Storage (MinIO)
+minio==7.2.15
+
+# ----------------------------------------------------
+# AI & ML
+# PyTorch (CPU version via pip index specified in Dockerfile)
+torch==2.6.0
+transformers==4.49.0
+langchain==0.3.19
+langchain-community==0.3.17
+sentence-transformers==3.4.1
+
+# Image Processing
+opencv-python-headless==4.11.0.86
+Pillow==11.2.1
+
+# HTTP requests
+httpx==0.28.1
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.25.3
