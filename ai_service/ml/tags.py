@@ -1,0 +1,122 @@
+"""
+Photography taxonomy used for zero-shot CLIP classification.
+These strings are tokenized and embedded at startup; any changes
+here require a service restart to take effect.
+"""
+
+TOP_100_TAGS: list[str] = [
+    # Subjects
+    "portrait",
+    "selfie",
+    "group photo",
+    "baby",
+    "child",
+    "elderly person",
+    "wedding",
+    "couple",
+    "model",
+    "street person",
+    # Nature & Landscape
+    "landscape",
+    "mountain",
+    "forest",
+    "ocean",
+    "beach",
+    "lake",
+    "river",
+    "waterfall",
+    "desert",
+    "glacier",
+    "island",
+    "canyon",
+    "valley",
+    "cliff",
+    "cave",
+    # Sky & Weather
+    "sunset",
+    "sunrise",
+    "blue sky",
+    "cloudy sky",
+    "storm",
+    "rainbow",
+    "fog",
+    "snow",
+    "rain",
+    "lightning",
+    # Urban & Architecture
+    "city",
+    "architecture",
+    "skyline",
+    "skyscraper",
+    "bridge",
+    "road",
+    "street",
+    "alley",
+    "market",
+    "church",
+    "temple",
+    "castle",
+    "lighthouse",
+    "industrial",
+    "interior",
+    # Animals & Wildlife
+    "wildlife",
+    "bird",
+    "dog",
+    "cat",
+    "horse",
+    "lion",
+    "tiger",
+    "elephant",
+    "fish",
+    "insect",
+    "butterfly",
+    "reptile",
+    # Flora
+    "flower",
+    "tree",
+    "garden",
+    "grass",
+    "jungle",
+    "autumn leaves",
+    "cherry blossom",
+    "cactus",
+    "mushroom",
+    "underwater plant",
+    # Food & Lifestyle
+    "food",
+    "drink",
+    "coffee",
+    "restaurant",
+    "cooking",
+    "fashion",
+    "fitness",
+    "travel",
+    "technology",
+    "art",
+    # Abstract & Texture
+    "abstract",
+    "texture",
+    "pattern",
+    "macro",
+    "bokeh",
+    "black and white",
+    "silhouette",
+    "reflection",
+    "shadow",
+    "minimalist",
+    # Sports & Action
+    "sports",
+    "running",
+    "surfing",
+    "climbing",
+    "cycling",
+    # Night & Light
+    "night photography",
+    "long exposure",
+    "fireworks"
+]
+
+assert len(TOP_100_TAGS) == 100, (
+    f"TOP_100_TAGS must have exactly 100 items, got {len(TOP_100_TAGS)}"
+)

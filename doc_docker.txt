@@ -1,0 +1,60 @@
+=============================================================
+HƯỚNG DẪN KHỞI CHẠY & QUẢN LÝ DOCKER - PHOTO MARKETPLACE
+=============================================================
+File cập nhật dựa trên quy chuẩn:
+- docker_rule.txt
+- test_rule.txt
+- python_fastAPI_rule.txt
+
+-------------------------------------------------------------
+1. BEST PRACTICES ÁP DỤNG TRONG DỰ ÁN NÀY
+-------------------------------------------------------------
+- Các Dockerfile đã được Setup chuẩn Layer Caching (Tách riêng khâu cài đặt thư viện và khâu copy code).
+- Áp dụng Hot-Reload bằng Volume Bind Mounts: `- ./[service]:/app` giúp tự động nhận diện thay đổi code và reload (uvicorn --reload, nodemon/vite).
+- Container chỉ chạy 1 Process (One process per container).
+- Healthchecks và Depends_on đã được cấu hình chặt chẽ giúp khởi chạy các service đúng thứ tự.
+
+-------------------------------------------------------------
+2. CÁC LỆNH KHỞI CHẠY & BUILD DOCKER
+-------------------------------------------------------------
+* Khởi động lần đầu tiên hoặc khi có thay đổi trong cấu hình/thư viện (package.json / requirements.txt):
+  > docker compose up -d --build
+
+* Khởi chạy thông thường hàng ngày:
+  > docker compose up -d
+
+* Kiểm tra Logs để Debug:
+  > docker compose logs -f (Xem liên tục cho tất cả)
+  > docker compose logs -f backend (Xem backend API)
+  > docker compose logs -f ai_service (Xem Python FastAPI)
+
+* Tắt an toàn (Graceful Shutdown) và gỡ container:
+  > docker compose down
+
+* Xóa toàn bộ Data & Database (Cẩn thận!!):
+  > docker compose down -v
+
+-------------------------------------------------------------
+3. CƠ CHẾ HOT-RELOAD CHO TỪNG SERVICE
+-------------------------------------------------------------
+- **Backend (Node.js)**: Sử dụng lệnh `npm run dev` thông qua Vite/Nodemon/Ts-node-dev. Bind mount từ `./backend:/app`. Biến môi trường CHOKIDAR_USEPOLLING=true hỗ trợ bắt file event nhạy trên Docker Desktop.
+- **AI Service (Python)**: Sử dụng `uvicorn main:app --host 0.0.0.0 --port 8000 --reload`. Do `- ./ai_service:/app` nên mọi cập nhật trên file `.py` sẽ khiến FastAPI tự khởi động lại.
+- **Frontend (React)**: Sử dụng Vite `npm run dev -- --host 0.0.0.0 --port 80`. HMR (Hot Module Replacement) đẩy thẳng bundle lên trình duyệt nhanh chóng.
+
+-------------------------------------------------------------
+4. HƯỚNG DẪN TEST TỪNG SERVICES
+-------------------------------------------------------------
+- **AI Service Test** (Chuẩn python_fastAPI_rule.txt, sử dụng Pytest + pytest-asyncio):
+  > docker compose exec ai_service pytest tests/
+
+- **Backend Test** (Jest/Vitest):
+  > docker compose exec backend npm run test
+
+- **Frontend Test**:
+  > docker compose exec frontend npm run test
+
+-------------------------------------------------------------
+5. XỬ LÝ SỰ CỐ THƯỜNG GẶP (TROUBLESHOOTING)
+-------------------------------------------------------------
+1. Nginx báo Bad Gateway (502/504): Có thể do backend hoặc AI Service chưa lên hẳn hoặc crashed. Chạy `docker compose ps` để kiểm tra trạng thái và khắc phục bằng `docker compose logs [tên_service]`.
+2. Không nhận sự kiện Hot Reload: Đảm bảo sử dụng Docker Desktop với cấu hình chia sẻ file (File Sharing) đúng tới thư mục. Nếu lỗi vẫn tiếp tục, thử khởi động lại Docker Engine.

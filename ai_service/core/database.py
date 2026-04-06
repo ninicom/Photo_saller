@@ -1,7 +1,11 @@
-from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
-from sqlalchemy.orm import declarative_base
-from core.config import settings
+from __future__ import annotations
+
 import logging
+
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
+from sqlalchemy.orm import declarative_base
+
+from core.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -25,17 +29,29 @@ AsyncSessionLocal = async_sessionmaker(
 
 Base = declarative_base()
 
-async def init_db():
-    """ Initialize DB testing connection. Migrations are managed outside. """
+async def create_tables() -> None:
+    """
+    Idempotently create all ORM-mapped tables that don't yet exist.
+
+    Call this during lifespan startup for development convenience.
+    In production, prefer Alembic migrations instead.
+    """
+    # Import models so their metadata is registered before create_all
+    import infrastructure.models  # noqa: F401  (side-effect import)
+
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    logger.info("✅ ORM tables ensured (create_all).")
+
+
+async def init_db() -> None:
+    """Verify DB connectivity and auto-create tables in development."""
     try:
-        async with engine.begin() as conn:
-            # We don't auto-create all tables in production unless intended
-            # await conn.run_sync(Base.metadata.create_all)
-            pass
+        await create_tables()
         logger.info("✅ Async Database connected via SQLAlchemy.")
-    except Exception as e:
-        logger.error(f"❌ Database connection failed: {e}")
-        raise e
+    except Exception as exc:
+        logger.error("❌ Database connection failed: %s", exc)
+        raise
 
 async def get_db_session():
     """

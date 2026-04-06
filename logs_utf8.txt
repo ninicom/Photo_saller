@@ -1,0 +1,351 @@
+﻿pm_backend   | 
+pm_backend   | > photo-marketplace-backend@1.0.0 dev
+pm_frontend  | 
+pm_frontend  | > frontend@0.0.0 dev
+pm_frontend  | > vite --host 0.0.0.0 --port 80
+pm_frontend  | 
+pm_frontend  | 
+pm_frontend  |   VITE v5.4.21  ready in 997 ms
+pm_frontend  | 
+pm_frontend  |   Γ₧£  Local:   http://localhost:80/
+pm_frontend  |   Γ₧£  Network: http://172.20.0.6:80/
+pm_frontend  | node:internal/process/promises:391
+pm_backend   | > nodemon src/server.js
+pm_backend   | 
+pm_backend   | [33m[nodemon] 3.1.14[39m
+pm_backend   | [33m[nodemon] to restart at any time, enter `rs`[39m
+pm_backend   | [33m[nodemon] watching path(s): *.*[39m
+pm_backend   | [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+pm_backend   | [32m[nodemon] starting `node src/server.js`[39m
+pm_backend   | Γ£à PostgreSQL connected via Prisma
+pm_frontend  |     triggerUncaughtException(err, true /* fromPromise */);
+pm_frontend  |     ^
+pm_frontend  | 
+pm_frontend  | [Failed to load PostCSS config: Failed to load PostCSS config (searchPath: /app): [ReferenceError] module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  | ReferenceError: module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  |     at file:///app/postcss.config.js:1:1
+pm_frontend  |     at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+pm_frontend  |     at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+pm_frontend  |     at async importDefault (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:33759:18)
+pm_frontend  |     at async Object.search (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:25915:23)]
+pm_frontend  | 
+pm_frontend  | Node.js v20.20.2
+pm_frontend  | 
+pm_frontend  | > frontend@0.0.0 dev
+pm_frontend  | > vite --host 0.0.0.0 --port 80
+pm_frontend  | 
+pm_frontend  | 
+pm_frontend  |   VITE v5.4.21  ready in 850 ms
+pm_frontend  | 
+pm_frontend  |   Γ₧£  Local:   http://localhost:80/
+pm_frontend  |   Γ₧£  Network: http://172.20.0.6:80/
+pm_frontend  | node:internal/process/promises:391
+pm_frontend  |     triggerUncaughtException(err, true /* fromPromise */);
+pm_frontend  |     ^
+pm_frontend  | 
+pm_frontend  | [Failed to load PostCSS config: Failed to load PostCSS config (searchPath: /app): [ReferenceError] module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  | ReferenceError: module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  |     at file:///app/postcss.config.js:1:1
+pm_frontend  |     at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+pm_frontend  |     at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+pm_frontend  |     at async importDefault (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:33759:18)
+pm_frontend  |     at async Object.search (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:25915:23)]
+pm_frontend  | 
+pm_frontend  | Node.js v20.20.2
+pm_frontend  | 
+pm_frontend  | > frontend@0.0.0 dev
+pm_frontend  | > vite --host 0.0.0.0 --port 80
+pm_frontend  | 
+pm_frontend  | 
+pm_frontend  |   VITE v5.4.21  ready in 712 ms
+pm_backend   | Redis connected
+pm_backend   | Γ£à Redis connected
+pm_backend   | ≡ƒÜÇ API Server running on port 3000 in development mode
+pm_frontend  | 
+pm_frontend  |   Γ₧£  Local:   http://localhost:80/
+pm_frontend  |   Γ₧£  Network: http://172.20.0.6:80/
+pm_frontend  | node:internal/process/promises:391
+pm_frontend  |     triggerUncaughtException(err, true /* fromPromise */);
+pm_frontend  |     ^
+pm_frontend  | 
+pm_frontend  | [Failed to load PostCSS config: Failed to load PostCSS config (searchPath: /app): [ReferenceError] module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  | ReferenceError: module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  |     at file:///app/postcss.config.js:1:1
+pm_frontend  |     at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+pm_frontend  |     at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+pm_frontend  |     at async importDefault (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:33759:18)
+pm_frontend  |     at async Object.search (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:25915:23)]
+pm_frontend  | 
+pm_frontend  | Node.js v20.20.2
+pm_frontend  | 
+pm_frontend  | > frontend@0.0.0 dev
+pm_frontend  | > vite --host 0.0.0.0 --port 80
+pm_frontend  | 
+pm_frontend  | 
+pm_frontend  |   VITE v5.4.21  ready in 535 ms
+pm_frontend  | 
+pm_frontend  |   Γ₧£  Local:   http://localhost:80/
+pm_frontend  |   Γ₧£  Network: http://172.20.0.6:80/
+pm_frontend  | node:internal/process/promises:391
+pm_frontend  |     triggerUncaughtException(err, true /* fromPromise */);
+pm_frontend  |     ^
+pm_frontend  | 
+pm_frontend  | [Failed to load PostCSS config: Failed to load PostCSS config (searchPath: /app): [ReferenceError] module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  | ReferenceError: module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  |     at file:///app/postcss.config.js:1:1
+pm_frontend  |     at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+pm_frontend  |     at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+pm_frontend  |     at async importDefault (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:33759:18)
+pm_frontend  |     at async Object.search (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:25915:23)]
+pm_frontend  | 
+pm_frontend  | Node.js v20.20.2
+pm_frontend  | 
+pm_frontend  | > frontend@0.0.0 dev
+pm_frontend  | > vite --host 0.0.0.0 --port 80
+pm_frontend  | 
+pm_frontend  | 
+pm_frontend  |   VITE v5.4.21  ready in 448 ms
+pm_frontend  | 
+pm_frontend  |   Γ₧£  Local:   http://localhost:80/
+pm_frontend  |   Γ₧£  Network: http://172.20.0.6:80/
+pm_frontend  | node:internal/process/promises:391
+pm_frontend  |     triggerUncaughtException(err, true /* fromPromise */);
+pm_frontend  |     ^
+pm_frontend  | 
+pm_frontend  | [Failed to load PostCSS config: Failed to load PostCSS config (searchPath: /app): [ReferenceError] module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  | ReferenceError: module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  |     at file:///app/postcss.config.js:1:1
+pm_frontend  |     at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+pm_frontend  |     at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+pm_frontend  |     at async importDefault (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:33759:18)
+pm_frontend  |     at async Object.search (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:25915:23)]
+pm_frontend  | 
+pm_frontend  | Node.js v20.20.2
+pm_frontend  | 
+pm_frontend  | > frontend@0.0.0 dev
+pm_frontend  | > vite --host 0.0.0.0 --port 80
+pm_frontend  | 
+pm_frontend  | 
+pm_frontend  |   VITE v5.4.21  ready in 406 ms
+pm_frontend  | 
+pm_frontend  |   Γ₧£  Local:   http://localhost:80/
+pm_frontend  |   Γ₧£  Network: http://172.20.0.6:80/
+pm_frontend  | node:internal/process/promises:391
+pm_frontend  |     triggerUncaughtException(err, true /* fromPromise */);
+pm_frontend  |     ^
+pm_frontend  | 
+pm_frontend  | [Failed to load PostCSS config: Failed to load PostCSS config (searchPath: /app): [ReferenceError] module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  | ReferenceError: module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  |     at file:///app/postcss.config.js:1:1
+pm_frontend  |     at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+pm_frontend  |     at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+pm_frontend  |     at async importDefault (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:33759:18)
+pm_frontend  |     at async Object.search (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:25915:23)]
+pm_frontend  | 
+pm_frontend  | Node.js v20.20.2
+pm_frontend  | 
+pm_frontend  | > frontend@0.0.0 dev
+pm_frontend  | > vite --host 0.0.0.0 --port 80
+pm_frontend  | 
+pm_frontend  | 
+pm_frontend  |   VITE v5.4.21  ready in 422 ms
+pm_frontend  | 
+pm_frontend  |   Γ₧£  Local:   http://localhost:80/
+pm_frontend  |   Γ₧£  Network: http://172.20.0.6:80/
+pm_frontend  | node:internal/process/promises:391
+pm_frontend  |     triggerUncaughtException(err, true /* fromPromise */);
+pm_frontend  |     ^
+pm_frontend  | 
+pm_frontend  | [Failed to load PostCSS config: Failed to load PostCSS config (searchPath: /app): [ReferenceError] module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  | ReferenceError: module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  |     at file:///app/postcss.config.js:1:1
+pm_frontend  |     at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+pm_frontend  |     at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+pm_frontend  |     at async importDefault (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:33759:18)
+pm_frontend  |     at async Object.search (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:25915:23)]
+pm_frontend  | 
+pm_frontend  | Node.js v20.20.2
+pm_frontend  | 
+pm_frontend  | > frontend@0.0.0 dev
+pm_frontend  | > vite --host 0.0.0.0 --port 80
+pm_frontend  | 
+pm_frontend  | 
+pm_frontend  |   VITE v5.4.21  ready in 402 ms
+pm_frontend  | 
+pm_frontend  |   Γ₧£  Local:   http://localhost:80/
+pm_frontend  |   Γ₧£  Network: http://172.20.0.6:80/
+pm_frontend  | node:internal/process/promises:391
+pm_frontend  |     triggerUncaughtException(err, true /* fromPromise */);
+pm_frontend  |     ^
+pm_frontend  | 
+pm_frontend  | [Failed to load PostCSS config: Failed to load PostCSS config (searchPath: /app): [ReferenceError] module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  | ReferenceError: module is not defined in ES module scope
+pm_frontend  | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend  |     at file:///app/postcss.config.js:1:1
+pm_frontend  |     at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+pm_frontend  |     at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+pm_frontend  |     at async importDefault (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:33759:18)
+pm_frontend  |     at async Object.search (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:25915:23)]
+pm_frontend  | 
+pm_frontend  | Node.js v20.20.2
+pm_frontend  | 
+pm_frontend  | > frontend@0.0.0 dev
+pm_frontend  | > vite --host 0.0.0.0 --port 80
+pm_frontend  | 
+pm_frontend  | 
+pm_frontend  |   VITE v5.4.21  ready in 404 ms
+pm_frontend  | 
+pm_frontend  |   Γ₧£  Local:   http://localhost:80/
+pm_frontend  |   Γ₧£  Network: http://172.20.0.6:80/
+pm_frontend  | node:internal/process/promises:391
+pm_frontend  |     triggerUncaughtException(err, true /* fromPromise */);
+pm_frontend    |     ^
+pm_frontend    | 
+pm_frontend    | [Failed to load PostCSS config: Failed to load PostCSS config (searchPath: /app): [ReferenceError] module is not defined in ES module scope
+pm_nginx     | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+pm_ai_service  | INFO:     Will watch for changes in these directories: ['/app']
+pm_nginx       | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+pm_nginx       | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+pm_nginx       | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+pm_nginx       | /docker-entrypoint.sh: Configuration complete; ready for start up
+pm_nginx       | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+pm_nginx       | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+pm_frontend    | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend    | ReferenceError: module is not defined in ES module scope
+pm_frontend    | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend    |     at file:///app/postcss.config.js:1:1
+pm_frontend    |     at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+pm_frontend    |     at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+pm_nginx       | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+pm_nginx       | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+pm_frontend    |     at async importDefault (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:33759:18)
+pm_frontend    |     at async Object.search (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:25915:23)]
+pm_frontend    | 
+pm_frontend    | Node.js v20.20.2
+pm_ai_service  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+pm_ai_service  | INFO:     Started reloader process [1] using WatchFiles
+pm_ai_service  | Process SpawnProcess-1:
+pm_frontend    | 
+pm_ai_service  | Traceback (most recent call last):
+pm_frontend    | > frontend@0.0.0 dev
+pm_ai_service  |   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+pm_frontend    | > vite --host 0.0.0.0 --port 80
+pm_ai_service  |     self.run()
+pm_frontend    | 
+pm_ai_service  |   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
+pm_frontend    | 
+pm_nginx       | /docker-entrypoint.sh: Configuration complete; ready for start up
+pm_frontend    |   VITE v5.4.21  ready in 479 ms
+pm_nginx       | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+pm_frontend    | 
+pm_nginx       | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+pm_frontend    |   Γ₧£  Local:   http://localhost:80/
+pm_frontend    |   Γ₧£  Network: http://172.20.0.6:80/
+pm_frontend    | node:internal/process/promises:391
+pm_frontend    |     triggerUncaughtException(err, true /* fromPromise */);
+pm_frontend    |     ^
+pm_frontend    | 
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+pm_nginx       | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+pm_nginx       | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+pm_frontend    | [Failed to load PostCSS config: Failed to load PostCSS config (searchPath: /app): [ReferenceError] module is not defined in ES module scope
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+pm_frontend    | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+pm_frontend    | ReferenceError: module is not defined in ES module scope
+pm_nginx       | /docker-entrypoint.sh: Configuration complete; ready for start up
+pm_nginx       | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+pm_nginx       | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+pm_ai_service  |     self._target(*self._args, **self._kwargs)
+pm_ai_service  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+pm_ai_service  |     target(sockets=sockets)
+pm_ai_service  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 66, in run
+pm_ai_service  |     return asyncio.run(self.serve(sockets=sockets))
+pm_ai_service  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+pm_nginx       | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+pm_nginx       | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+pm_nginx       | /docker-entrypoint.sh: Configuration complete; ready for start up
+pm_nginx       | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+pm_nginx       | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+pm_ai_service  |   File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+pm_frontend    | This file is being treated as an ES module because it has a '.js' file extension and '/app/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+pm_frontend    |     at file:///app/postcss.config.js:1:1
+pm_frontend    |     at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+pm_ai_service  |     return runner.run(main)
+pm_ai_service  |            ^^^^^^^^^^^^^^^^
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+pm_nginx       | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+pm_ai_service  |   File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+pm_ai_service  |     return self._loop.run_until_complete(task)
+pm_ai_service  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pm_ai_service  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+pm_nginx       | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+pm_ai_service  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 70, in serve
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+pm_frontend    |     at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+pm_frontend    |     at async importDefault (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:33759:18)
+pm_ai_service  |     await self._serve(sockets)
+pm_ai_service  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 77, in _serve
+pm_ai_service  |     config.load()
+pm_nginx       | /docker-entrypoint.sh: Configuration complete; ready for start up
+pm_nginx       | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+pm_frontend    |     at async Object.search (file:///app/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:25915:23)]
+pm_frontend    | 
+pm_frontend    | Node.js v20.20.2
+pm_ai_service  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/config.py", line 435, in load
+pm_ai_service  |     self.loaded_app = import_from_string(self.app)
+pm_ai_service  |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pm_nginx       | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+pm_nginx       | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+pm_nginx       | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+pm_nginx       | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+pm_nginx       | /docker-entrypoint.sh: Configuration complete; ready for start up
+pm_ai_service  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/importer.py", line 19, in import_from_string
+pm_ai_service  |     module = importlib.import_module(module_str)
+pm_ai_service  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pm_ai_service  |   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+pm_ai_service  |     return _bootstrap._gcd_import(name[level:], package, level)
+pm_ai_service  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pm_ai_service  |   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+pm_ai_service  |   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+pm_ai_service  |   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+pm_ai_service  |   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+pm_ai_service  |   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+pm_ai_service  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+pm_ai_service  |   File "/app/main.py", line 22, in <module>
+pm_ai_service  |     from api.routes import router
+pm_ai_service  |   File "/app/api/routes.py", line 25, in <module>
+pm_ai_service  |     from ml.clip_tagger import clip_tagger
+pm_ai_service  |   File "/app/ml/clip_tagger.py", line 27, in <module>
+pm_ai_service  |     from ml.tags import TOP_100_TAGS
+pm_ai_service  |   File "/app/ml/tags.py", line 122, in <module>
+pm_ai_service  |     assert len(TOP_100_TAGS) == 100, (
+pm_ai_service  |            ^^^^^^^^^^^^^^^^^^^^^^^^
+pm_ai_service  | AssertionError: TOP_100_TAGS must have exactly 100 items, got 102

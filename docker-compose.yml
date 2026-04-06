@@ -37,6 +37,8 @@ volumes:
     driver: local
   backend_node_modules:
     driver: local
+  frontend_node_modules:
+    driver: local
   ai_pip_cache:
     driver: local
 
@@ -173,6 +175,12 @@ services:
       NODE_ENV: ${APP_ENV:-development}
       PORT: "3000"
       DATABASE_URL: postgresql://${POSTGRES_USER:-pm_user}:${POSTGRES_PASSWORD:-pm_password_123}@postgres:5432/${POSTGRES_DB:-photo_marketplace}?schema=public
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ./backend:/app
+      - backend_node_modules:/app/node_modules
+    command: npm run dev
     networks:
       - internal_net
     ports:
@@ -209,6 +217,9 @@ services:
       MINIO_PORT: "9000"
       MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-minio_admin}
       MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-minio_password_123}
+    volumes:
+      - ./ai_service:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
     networks:
       - internal_net
     ports:
@@ -234,6 +245,13 @@ services:
       dockerfile: Dockerfile
     container_name: pm_frontend
     restart: unless-stopped
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    command: npm run dev -- --host 0.0.0.0 --port 80
     networks:
       - internal_net
     ports:
